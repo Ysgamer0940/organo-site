@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | 3D Molecular Viewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🔬 3D Molecular Viewer</h1>
+    <p>Rotate and zoom real molecular geometry.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Back to Home
+    </button>
+
+    <h2>Select a molecule</h2>
+
+    <select id="molecule3dSelect" onchange="loadMolecule3D()">
+        <option value="methane">Methane</option>
+        <option value="ethene">Ethene</option>
+        <option value="ethyne">Ethyne</option>
+        <option value="ethanol">Ethanol</option>
+    </select>
+
+    <div id="viewer3d" aria-label="3D molecule view"></div>
+
+    <p class="note">Drag to rotate · Scroll or pinch to zoom</p>
+
+    <button onclick="resetView()">Reset View</button>
+    <button id="rotateButton" onclick="toggleAutoRotate()">▶ Auto-Rotate</button>
+
+    <section id="info3d"></section>
+</main>
+
+<footer>ORGANO Alpha · Molecular Science</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="molecules3d.js"></script>
+<script src="viewer3d.js"></script>
+
+</body>
+</html>

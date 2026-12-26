@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | Compound Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🧪 Compound Explorer</h1>
+        <p>Discover the fascinating world of organic molecules.</p>
+    </header>
+
+    <main>
+        <button onclick="window.location.href='index.html'">
+            ← Back to Home
+        </button>
+
+        <h2>Explore Compounds</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search a compound..."
+            oninput="searchCompounds()"
+        >
+
+        <div id="compoundList" class="modules"></div>
+
+        <section id="details">
+            <h2>Select a compound</h2>
+            <p>Its chemical information will appear here.</p>
+        </section>
+    </main>
+
+    <footer>ORGANO Alpha · Chemistry made understandable</footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

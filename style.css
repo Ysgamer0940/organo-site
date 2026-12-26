@@ -1,0 +1,467 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 35px 15px;
+    background: #172b43;
+}
+
+header h1 {
+    color: #45e0b1;
+    font-size: 38px;
+}
+
+main {
+    padding: 35px 15px;
+}
+
+.modules {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+button {
+    padding: 18px;
+    border: 1px solid #45e0b1;
+    border-radius: 12px;
+    background: #203b50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #286451;
+}
+
+#message {
+    color: #45e0b1;
+    margin-top: 25px;
+}
+
+footer {
+    padding: 20px;
+    color: #aab8c8;
+}
+
+#search {
+    width: min(90%, 450px);
+    padding: 15px;
+    margin: 20px;
+    border-radius: 10px;
+    border: 1px solid #45e0b1;
+    background: #203b50;
+    color: white;
+    font-size: 16px;
+}
+
+#search::placeholder {
+    color: #aab8c8;
+}
+
+#details {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+    background: #172b43;
+    text-align: left;
+}
+
+#details h2 {
+    color: #45e0b1;
+}
+
+#groupDetails {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #172b43;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+    text-align: left;
+}
+
+#groupDetails h2 {
+    color: #45e0b1;
+}
+
+#groupDetails h3 {
+    color: #80d8c0;
+    margin-top: 22px;
+}
+
+#groupDetails p {
+    line-height: 1.7;
+    color: #e1eaf2;
+}
+
+#moleculeSelect {
+    padding: 12px;
+    margin: 20px;
+    background: #203b50;
+    color: white;
+    border: 1px solid #45e0b1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#moleculeInfo {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #172b43;
+    border-radius: 12px;
+}
+
+#drawing {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #172b43;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+}
+ 
+#quizBox {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #172b43;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#feedback {
+    color: #45e0b1;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+#nextButton {
+    margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+    #options {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progress-card {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 22px;
+    background: #172b43;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.progress-card h2 {
+    color: #45e0b1;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #30465c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#xpBar {
+    width: 0%;
+    height: 100%;
+    background: #45e0b1;
+    transition: width 0.3s;
+}
+
+#badges {
+    line-height: 2;
+}
+
+#atomLibrary {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px;
+}
+
+.atom {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #45e0b1;
+    color: #101827;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: grab;
+    touch-action: none;
+}
+
+#workspace {
+    position: relative;
+    min-height: 300px;
+    margin: 20px auto;
+    background: #172b43;
+    border: 2px dashed #45e0b1;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#emptyMessage {
+    text-align: center;
+    padding-top: 100px;
+    color: #aab8c8;
+}
+
+.workspace-atom {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #45e0b1;
+    color: #101827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+    border: 2px solid white;
+}
+
+#dragPreview {
+    position: fixed;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #45e0b1;
+    color: #101827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: 1000;
+}
+
+#bondType {
+    padding: 12px;
+    margin: 10px;
+    background: #203b50;
+    color: white;
+    border: 1px solid #45e0b1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#valenceInfo {
+    color: #f5c542;
+}
+
+.note {
+    max-width: 650px;
+    margin: 12px auto;
+    color: #aab8c8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bond-line {
+    position: absolute;
+    height: 3px;
+    background: #ffffff;
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+.workspace-atom.selected {
+    outline: 4px solid #f5c542;
+}
+
+
+/* ---------- 3D Molecular Viewer ---------- */
+
+#molecule3dSelect {
+    padding: 12px;
+    margin: 20px;
+    background: #203b50;
+    color: white;
+    border: 1px solid #45e0b1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#viewer3d {
+    width: min(100%, 650px);
+    height: min(70vw, 400px);
+    min-height: 260px;
+    margin: 15px auto;
+    background: #172b43;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+    overflow: hidden;
+    touch-action: none;   /* lets one-finger drag rotate instead of scrolling the page */
+}
+
+#viewer3d canvas {
+    display: block;
+}
+
+#info3d {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #172b43;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+#info3d h2 {
+    color: #45e0b1;
+}
+
+
+/* ---------- 3D Compound Builder ---------- */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px auto;
+    max-width: 760px;
+}
+
+.tool {
+    padding: 10px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.tool.active {
+    background: #45e0b1;
+    color: #101827;
+    font-weight: bold;
+}
+
+.toggles label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #aab8c8;
+    font-size: 15px;
+}
+
+#bondOrder {
+    padding: 12px;
+    margin: 10px;
+    background: #203b50;
+    color: white;
+    border: 1px solid #45e0b1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#builderView {
+    width: min(100%, 800px);
+    height: min(80vw, 480px);
+    min-height: 300px;
+    margin: 15px auto;
+    background: #0b1220;
+    border: 1px solid #45e0b1;
+    border-radius: 15px;
+    overflow: hidden;
+    touch-action: none;   /* one-finger drag rotates / moves atoms instead of scrolling the page */
+}
+
+#builderView canvas {
+    display: block;
+}
+
+#status3d {
+    min-height: 3em;
+    max-width: 760px;
+    margin: 10px auto;
+    color: #45e0b1;
+    line-height: 1.5;
+}
+
+#status3d.error {
+    color: #ff8a80;
+}
+
+#info3d .good { color: #45e0b1; }
+#info3d .warn { color: #f5c542; }
+
+
+/* ---------- Symmetry Lab ---------- */
+
+.toolbar[hidden] {
+    display: none;
+}
+
+#symCurrent {
+    min-height: 2.5em;
+    max-width: 760px;
+    margin: 8px auto;
+    color: #f5c542;
+    line-height: 1.5;
+}
+
+#symPanel {
+    max-width: 650px;
+    margin: 10px auto 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+#symPanel:not(:empty) {
+    padding: 20px;
+    background: #172b43;
+    border-radius: 12px;
+}
+
+#symPanel h3 {
+    color: #45e0b1;
+    margin: 14px 0 6px;
+}
+
+#symPanel .big {
+    font-size: 28px;
+    color: #f5c542;
+    font-weight: bold;
+}

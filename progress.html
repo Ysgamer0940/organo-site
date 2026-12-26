@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | Student Progress</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🏆 Student Progress</h1>
+    <p>Your chemistry learning journey.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Back to Home
+    </button>
+
+    <section class="progress-card">
+        <h2 id="level">Level 1 — Beginner Chemist</h2>
+        <h3 id="xp">0 XP</h3>
+        <p id="nextLevel">100 XP needed for Level 2</p>
+        <div class="progress-track">
+            <div id="xpBar"></div>
+        </div>
+    </section>
+
+    <section class="progress-card">
+        <h2>Learning Statistics</h2>
+        <p id="quizzes">Quizzes completed: 0</p>
+        <p id="correct">Correct answers: 0</p>
+        <p id="accuracy">Accuracy: 0%</p>
+    </section>
+
+    <section class="progress-card">
+        <h2>Achievements</h2>
+        <div id="badges"></div>
+    </section>
+
+    <button onclick="resetProgress()">
+        Reset Progress
+    </button>
+</main>
+
+<footer>ORGANO Alpha · Every concept mastered matters</footer>
+
+<script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | Molecular Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>⚛️ Molecular Visualizer</h1>
+    <p>Explore atoms and chemical bonds.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Back to Home
+    </button>
+
+    <h2>Select a molecule</h2>
+
+    <select id="moleculeSelect" onchange="drawMolecule()">
+        <option value="methane">Methane</option>
+        <option value="ethene">Ethene</option>
+        <option value="ethyne">Ethyne</option>
+        <option value="ethanol">Ethanol</option>
+    </select>
+
+    <section id="moleculeInfo">
+        <h2>Methane (CH₄)</h2>
+        <p>Loading...</p>
+    </section>
+
+    <div id="drawing"></div>
+
+</main>
+
+<footer>ORGANO Alpha · Molecular Science</footer>
+
+<script src="molecule.js"></script>
+
+</body>
+</html>

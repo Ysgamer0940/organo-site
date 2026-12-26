@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | 3D Compound Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>⚗️ 3D Compound Builder</h1>
+    <p>Build any molecule. Make bonds. Break bonds. See it in x-y-z space.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Back to Home
+    </button>
+
+    <h2>1. Choose a tool</h2>
+    <div class="toolbar" id="modeBar">
+        <button class="tool" data-mode="view">👁 Look</button>
+        <button class="tool" data-mode="add">➕ Add Atom</button>
+        <button class="tool" data-mode="bond">🔗 Bond</button>
+        <button class="tool" data-mode="break">✂ Break Bond</button>
+        <button class="tool" data-mode="move">✋ Move</button>
+        <button class="tool" data-mode="delete">🗑 Delete</button>
+    </div>
+    <p id="modeHelp" class="note"></p>
+
+    <h2>2. Choose element and bond type</h2>
+    <div class="toolbar" id="elementBar"></div>
+    <select id="bondOrder">
+        <option value="1">Single bond ( — )</option>
+        <option value="2">Double bond ( = )</option>
+        <option value="3">Triple bond ( ≡ )</option>
+    </select>
+
+    <div id="builderView" aria-label="3D molecule builder"></div>
+    <p id="status3d">Choose ➕ Add Atom, pick carbon, then tap the black area.</p>
+
+    <div class="toolbar">
+        <button class="tool" id="addHButton">＋ Add Hydrogens</button>
+        <button class="tool" id="cleanButton">✨ Clean Geometry</button>
+        <button class="tool" id="centreButton">⊙ Centre</button>
+        <button class="tool" id="undoButton">↶ Undo</button>
+        <button class="tool" id="resetViewButton">Reset View</button>
+        <button class="tool" id="clearButton">Clear All</button>
+    </div>
+
+    <div class="toolbar toggles">
+        <label><input type="checkbox" id="axesToggle" checked> Axes</label>
+        <label><input type="checkbox" id="planeXY"> XY plane</label>
+        <label><input type="checkbox" id="planeYZ"> YZ plane</label>
+        <label><input type="checkbox" id="planeXZ"> XZ plane</label>
+        <label><input type="checkbox" id="labelToggle" checked> Atom labels</label>
+        <label><input type="checkbox" id="autoClean" checked> Auto-clean geometry</label>
+    </div>
+
+    <section id="info3d"></section>
+
+    <h2>3. Symmetry Lab</h2>
+    <p class="note">Build a molecule, press ✨ Clean Geometry, then find its mirror planes, rotation axes and centre of symmetry.</p>
+    <div class="toolbar">
+        <button class="tool" id="symButton">🔍 Find Symmetry</button>
+        <button class="tool" id="symHideButton">Hide</button>
+    </div>
+    <div class="toolbar" id="symControls" hidden>
+        <button class="tool" id="symPrev">◀ Prev</button>
+        <button class="tool" id="symAll">Show All</button>
+        <button class="tool" id="symNext">Next ▶</button>
+    </div>
+    <p id="symCurrent"></p>
+    <section id="symPanel"></section>
+
+    <p class="note">
+        Simplified model: neutral atoms only, VSEPR-based geometry with typical bond lengths.
+        Resonance, charges and R/S stereochemistry are not modelled yet.
+        If a ring or double bond looks twisted, press ✨ Clean Geometry again.
+    </p>
+</main>
+
+<footer>ORGANO Alpha · Build it to understand it</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="chem-engine.js"></script>
+<script src="symmetry.js"></script>
+<script src="builder3d.js"></script>
+
+</body>
+</html>

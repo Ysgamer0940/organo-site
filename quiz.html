@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | Quiz Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🏆 Quiz Arena</h1>
+    <p>Think. Understand. Master Chemistry.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Back to Home
+    </button>
+
+    <h2>Organic Chemistry Challenge</h2>
+
+    <div id="quizBox">
+        <h3 id="question">Loading question...</h3>
+        <div id="options"></div>
+        <p id="feedback"></p>
+        <button id="nextButton" onclick="nextQuestion()" hidden>
+            Next Question →
+        </button>
+    </div>
+
+    <p id="score">Score: 0</p>
+</main>
+
+<footer>ORGANO Alpha · Learn through practice</footer>
+
+<script src="quiz.js"></script>
+
+</body>
+</html>

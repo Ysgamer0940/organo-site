@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORGANO | Compound Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🧪 Compound Builder</h1>
+    <p>Build molecules. Understand chemistry.</p>
+</header>
+
+<main>
+    <button onclick="location.href='index.html'">
+        ← Home
+    </button>
+
+    <h2>Atom Library</h2>
+
+    <div id="atomLibrary">
+        <div class="atom" data-atom="C">C</div>
+        <div class="atom" data-atom="H">H</div>
+        <div class="atom" data-atom="O">O</div>
+        <div class="atom" data-atom="N">N</div>
+    </div>
+
+    <h2>Molecule Workspace</h2>
+
+    <div id="workspace">
+        <p id="emptyMessage">Drag atoms here to begin!</p>
+    </div>
+
+    <h2>Bond Type</h2>
+
+    <select id="bondType">
+        <option value="1">Single Bond</option>
+        <option value="2">Double Bond</option>
+        <option value="3">Triple Bond</option>
+    </select>
+
+    <p id="formula">Formula: —</p>
+    <p id="valenceInfo"></p>
+    <p id="status">Start building your molecule.</p>
+
+    <button onclick="deleteSelected()">Delete Selected</button>
+    <button onclick="resetBuilder()">Reset</button>
+
+    <p class="note">Simplified model: neutral atoms only. Valencies used: C = 4, H = 1, O = 2, N = 3. Charges and lone pairs come in a later mission.</p>
+</main>
+
+<script src="builder.js"></script>
+</body>
+</html>

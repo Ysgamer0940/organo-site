@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORGANO | Learn Organic Chemistry</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#172b43">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <header>
+        <h1>🧪 ORGANO</h1>
+        <p>Explore. Understand. Master Organic Chemistry.</p>
+    </header>
+
+    <main>
+        <h2>Welcome to ORGANO Alpha</h2>
+        <p>Your chemistry adventure starts here.</p>
+
+        <div class="modules">
+            <button onclick="window.location.href='compounds.html'">
+             Compound Explorer
+            </button>
+
+            <button onclick="window.location.href='progress.html'">
+              Student Progress
+            </button>
+
+            <button onclick="window.location.href='functional-groups.html'">
+              Functional Groups Academy
+            </button>
+
+            <button onclick="window.location.href='molecule.html'">
+             Molecular Visualizer
+            </button>
+
+            <button onclick="window.location.href='molecule-3d.html'">
+             3D Molecular Viewer
+            </button>
+
+            <button onclick="window.location.href='builder3d.html'">
+             3D Compound Builder
+            </button>
+
+            <button onclick="window.location.href='builder.html'">
+             Compound Builder
+            </button>
+
+            <button onclick="window.location.href='quiz.html'">
+             Quiz Arena
+            </button>
+        </div>
+
+        <p id="message">Choose a learning module to begin.</p>
+    </main>
+
+    <footer>ORGANO Alpha · Built for curious minds</footer>
+
+    <script src="script.js"></script>
+    <script>
+        // lets ORGANO work offline and be installed as an app
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("sw.js").catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
